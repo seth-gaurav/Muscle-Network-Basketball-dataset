@@ -265,47 +265,6 @@ Muscles_Labels
 Task_Labels
 ```
 
-## Example MATLAB usage
-
-### Access the task and muscle labels
-
-```matlab
-Task_Labels
-Muscles_Labels
-```
-
-### Access degree values for Participant 1 during the first task
-
-```matlab
-degree_P1_task1 = Degree{1,1};
-```
-
-This returns a 16 x 1 vector, with muscle/node order given by `Muscles_Labels`.
-
-### Access WCC values for Participant 1 during the first task
-
-```matlab
-wcc_P1_task1 = WCC{1,1};
-```
-
-This returns a 16 x 1 vector, with muscle/node order given by `Muscles_Labels`.
-
-### Access global efficiency for Participant 1 during the first task
-
-```matlab
-ge_P1_task1 = GE(1,1);
-```
-
-This returns a scalar value.
-
-### Access the muscle network adjacency matrix for Participant 1 during the first task
-
-```matlab
-network_P1_task1 = Muscle_Networks{1,1};
-```
-
-This returns a 16 x 16 adjacency matrix, with row and column order given by `Muscles_Labels`.
-
 
 ## Notes for reuse
 
