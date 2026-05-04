@@ -1,5 +1,7 @@
 # Muscle-Network-Basketball-dataset
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20031038.svg)](https://doi.org/10.5281/zenodo.20031038)
+
 This repository contains the processed and de-identified dataset associated with the manuscript:
 
 **Non-linear Muscle Network Differentiates Basketball-associated Movement Sequences**  
