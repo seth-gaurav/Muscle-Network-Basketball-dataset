@@ -10,7 +10,7 @@ This repository contains the processed and de-identified dataset associated with
 **Non-linear Muscle Network Differentiates Basketball-associated Movement Sequences**  
 Gaurav Seth, Rory O'Keeffe, Dannyelle Long, and Smita Rao
 
-The dataset contains participant-level functional muscle network adjacency matrices and network metrics derived from lower-limb surface electromyography (sEMG) during functional and basketball-associated movement sequences.
+The dataset contains participant-level functional muscle network adjacency matrices and network metrics derived from lower-limb surface electromyography (sEMG) during functional and basketball-associated movement sequences. It also includes the trial-level network metrics used in Table 3.
 
 ## Repository contents
 
