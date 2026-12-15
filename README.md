@@ -1,6 +1,9 @@
 # Muscle-Network-Basketball-dataset
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20031095.svg)](https://doi.org/10.5281/zenodo.20031095)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20031037.svg)](https://doi.org/10.5281/zenodo.20031037)
+
+The dataset used in the revised manuscript is archived on
+Zenodo (Version 3): https://doi.org/10.5281/zenodo.25243692
 
 This repository contains the processed and de-identified dataset associated with the manuscript:
 
@@ -15,7 +18,7 @@ The dataset contains participant-level functional muscle network adjacency matri
 Muscle-Network-Basketball-dataset/
 │
 ├── README.md
-└── PLOS_ONE_data.mat
+└── PLOS_ONE_data_v12_15_2026.mat
 ```
 
 ## Dataset file
@@ -23,7 +26,7 @@ Muscle-Network-Basketball-dataset/
 The main dataset is provided as a MATLAB `.mat` file:
 
 ```text
-PLOS_ONE_data.mat
+PLOS_ONE_data_v12_15_2026.mat
 ```
 
 This file contains processed, de-identified data underlying the manuscript. It does **not** contain raw sEMG signals, raw kinematic data, raw kinetic data, or directly identifying participant information.
@@ -136,7 +139,7 @@ Abbreviations:
 | L | Left |
 | R | Right |
 
-## Variables in `PLOS_ONE_data.mat`
+## Variables in `PLOS_ONE_data_v12_15_2026.mat`
 
 | Variable | Size | MATLAB type | Description |
 |---|---:|---|---|
@@ -146,6 +149,9 @@ Abbreviations:
 | `Muscle_Networks` | 13 x 11 | cell | Participant-level muscle network adjacency matrices for each task |
 | `Muscles_Labels` | 16 x 1 | cell | Muscle/node labels in the order used for network metrics and adjacency matrices |
 | `Task_Labels` | 1 x 11 | cell | Task labels in the order used for all participant-by-task variables |
+| `Degree_TrialLevel` | 13 x 11 x 2 | double | Mean degree across the 16 nodes for each trial |
+| `WCC_TrialLevel` | 13 x 11 x 2 | double | Mean weighted clustering coefficient across the 16 nodes for each trial |
+| `GE_TrialLevel` | 13 x 11 x 2 | double | Global efficiency for each trial |
 
 ## Variable details
 
@@ -174,7 +180,7 @@ where:
 - each row of the 16 x 1 vector corresponds to one muscle/node
 - muscle/node order is given by `Muscles_Labels`
 
-The values represent node-level degree values that have already been computed at the participant-task level by taking the mean across the two successful trials for that participant and task.
+The values represent node-level degree values that have already been computed at the participant-task level by taking the mean across the last two valid trials when both were available.
 
 ### `WCC`
 
@@ -201,7 +207,7 @@ where:
 - each row of the 16 x 1 vector corresponds to one muscle/node
 - muscle/node order is given by `Muscles_Labels`
 
-The values represent node-level weighted clustering coefficient values that have already been computed at the participant-task level by taking the mean across the two successful trials for that participant and task.
+The values represent node-level weighted clustering coefficient values that have already been computed at the participant-task level by taking the mean across the last two valid trials when both were available.
 
 ### `GE`
 
@@ -221,7 +227,7 @@ Each value is the global efficiency for a participant and task.
 GE(i,j) = global efficiency for participant i and task j
 ```
 
-The values have already been computed at the participant-task level by taking the mean across the two successful trials for that participant and task.
+The values have already been computed at the participant-task level by taking the mean across the last two valid trials when both were available.
 
 ### `Muscle_Networks`
 
@@ -248,12 +254,23 @@ where:
 - rows and columns correspond to the 16 muscles/nodes
 - muscle/node order is given by `Muscles_Labels`
 
-Each matrix represents the participant-level mutual-information-based functional muscle network for a given task. These matrices have already been computed at the participant-task level by taking the mean across the two successful trials for that participant and task.
+Each matrix represents the participant-level mutual-information-based functional muscle network for a given task. These matrices have already been computed at the participant-task level by taking the mean across the last two valid trials when both were available.
+
+### Trial-level values for Table 3
+
+`Degree_TrialLevel`, `WCC_TrialLevel` and `GE_TrialLevel` contain the de-identified values used to calculate the intraclass correlation coefficients (ICCs) in Table 3. Each array is organized as `participant x task x trial`, using the same participant order and `Task_Labels` as the variables above.
+
+- `(:,:,1)` contains the second-to-last valid trial.
+- `(:,:,2)` contains the last valid trial.
+
+When only one valid trial was available, the participant-level summaries retain that trial's value, but both entries in the trial-level arrays are `NaN`. This leaves 12 complete pairs each for `walk` and `turn` and 13 for each remaining task.
+
+To reproduce Table 3, calculate a two-way mixed-effects, single-measure consistency ICC [ICC(C,1)] with a 95% confidence interval separately for each task and metric. Use participants as rows and the two trials as columns. Exclude incomplete pairs for that task only.
 
 ## How to load the dataset in MATLAB
 
 ```matlab
-load('PLOS_ONE_data.mat')
+load('PLOS_ONE_data_v12_15_2026.mat')
 ```
 
 After loading, the workspace should contain:
@@ -265,6 +282,9 @@ GE
 Muscle_Networks
 Muscles_Labels
 Task_Labels
+Degree_TrialLevel
+WCC_TrialLevel
+GE_TrialLevel
 ```
 
 
@@ -272,8 +292,8 @@ Task_Labels
 
 - The dataset is shared as processed, de-identified data.
 - The dataset is organized by anonymous participant index and task label.
-- The degree and WCC variables store node-level values.
-- The GE variable stores one global network value per participant and task.
+- The `Degree` and `WCC` variables store node-level values.
+- The `GE` variable stores one global network value per participant and task.
 - The muscle network variable stores 16 x 16 adjacency matrices for each participant and task.
 - The order of tasks is defined by `Task_Labels`.
 - The order of muscles/nodes is defined by `Muscles_Labels`.
